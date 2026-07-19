@@ -1,0 +1,8 @@
+services:
+  forgejo:
+    build:
+      context: ./forgejo-getrandom-compat
+      dockerfile: Dockerfile.forgejo
+      args:
+        FORGEJO_IMAGE: ${FORGEJO_IMAGE:-codeberg.org/forgejo/forgejo:15}
+    image: ${FORGEJO_COMPAT_IMAGE:-local/forgejo:15-getrandom-compat}

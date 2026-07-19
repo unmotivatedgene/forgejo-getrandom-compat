@@ -1,0 +1,3 @@
+libgetrandom-compat.so
+test-getrandom
+*.o

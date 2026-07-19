@@ -1,0 +1,14 @@
+ARG FORGEJO_IMAGE=codeberg.org/forgejo/forgejo:15
+
+# Official Forgejo images are currently Alpine/musl. Compile in the same libc
+# family and let Docker BuildKit select the target CPU architecture.
+FROM alpine:3.23 AS compat-build
+RUN apk add --no-cache build-base
+WORKDIR /src
+COPY getrandom-compat.c .
+RUN cc -O2 -fPIC -shared -Wall -Wextra -Werror \
+    -o /libgetrandom-compat.so getrandom-compat.c
+
+FROM ${FORGEJO_IMAGE}
+COPY --from=compat-build /libgetrandom-compat.so /usr/local/lib/libgetrandom-compat.so
+ENV LD_PRELOAD=/usr/local/lib/libgetrandom-compat.so
